@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: savvy-shaw-d13bbb036e-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-da859b-coll-984bbe2371b143bebd558aba3a19ec30/ # e.g. /infallible-naveen-... savvy-shaw-d13bbb036e/
+  scaleTargetRef:
+    name: savvy-shaw-d13bbb036e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: savvy-shaw-d13bbb036e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
